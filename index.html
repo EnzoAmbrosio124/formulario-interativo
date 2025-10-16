@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Interativo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Formulário de Cadastro</h1>
+        
+        <div id="resumoErros" class="resumo-erros oculto" aria-live="polite" aria-atomic="true">
+            <h3>Corrija os seguintes erros:</h3>
+            <ul id="listaErros"></ul>
+        </div>
+        
+        <div id="mensagemSucesso" class="mensagem-sucesso-envio" role="alert">
+            <h3>Cadastro realizado com sucesso!</h3>
+            <p>Seus dados foram enviados com sucesso. Em breve entraremos em contato.</p>
+        </div>
+        
+        <form id="formCadastro">
+            <section>
+                <h2>Informações Pessoais</h2>
+                
+                <div class="form-group">
+                    <label for="nome" class="campo-obrigatorio">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" maxlength="50" 
+                           placeholder="Digite seu nome completo">
+                    <div class="contador-container">
+                        <div class="espelho" id="espelhoNome" aria-live="polite"></div>
+                        <div class="contador" id="contadorNome">0/50</div>
+                    </div>
+                    <div class="mensagem mensagem-info" id="mensagemNome">
+                        <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        Mínimo de 3 caracteres
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Localização</h2>
+                
+                <div class="form-group">
+                    <label for="estado" class="campo-obrigatorio">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Selecione um estado</option>
+                        <option value="SP">São Paulo</option>
+                        <option value="RJ">Rio de Janeiro</option>
+                        <option value="MG">Minas Gerais</option>
+                        <option value="RS">Rio Grande do Sul</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cidade" class="campo-obrigatorio">Cidade</label>
+                    <select id="cidade" name="cidade" disabled>
+                        <option value="">Primeiro selecione um estado</option>
+                    </select>
+                </div>
+            </section>
+            
+            <section>
+                <h2>Contato</h2>
+                
+                <div class="form-group">
+                    <label for="email" class="campo-obrigatorio">E-mail</label>
+                    <input type="email" id="email" name="email" 
+                           placeholder="exemplo@gmail.com">
+                    <div class="mensagem" id="mensagemEmail"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="senha" class="campo-obrigatorio">Senha</label>
+                    <input type="password" id="senha" name="senha" 
+                           placeholder="Crie uma senha">
+                    <div class="forca-senha">
+                        <div class="forca-senha-interna" id="indicadorForca"></div>
+                    </div>
+                    <div class="texto-forca" id="textoForca"></div>
+                    <div class="mensagem" id="mensagemSenha"></div>
+                </div>
+            </section>
+
+            <section>
+                <h2>Finalizar Cadastro</h2>
+                
+                <div class="form-group">
+                    <label for="curso" class="campo-obrigatorio">Curso de Interesse</label>
+                    <select id="curso" name="curso">
+                        <option value="">Selecione um curso</option>
+                        <option value="cidade">Ciência de Dados e Inteligência Artificial</option>
+                        <option value="engsoft">Engenharia de Software</option>
+                        <option value="arquitetura">Arquitetura</option>
+                        <option value="economia">Economia</option>
+                    </select>
+                    <div class="mensagem" id="mensagemCurso"></div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="termos" name="termos">
+                        <label for="termos" class="campo-obrigatorio">
+                            Aceito os termos de uso e política de privacidade
+                        </label>
+                    </div>
+                    <div class="mensagem" id="mensagemTermos"></div>
+                </div>
+                
+                <button type="submit" class="btn" id="btnEnviar" disabled>
+                    Finalizar Cadastro
+                </button>
+            </section>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
